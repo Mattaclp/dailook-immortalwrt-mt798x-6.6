@@ -3,6 +3,7 @@ sed -i 's/download-ci-llvm=true/download-ci-llvm=false/g' feeds/packages/lang/ru
 wget -O target/linux/mediatek/image/filogic.mk https://github.com/dailook/immortalwrt-mt798x-6.6/raw/refs/heads/openwrt-24.10-6.6/target/linux/mediatek/image/filogic.mk 
 wget -O target/linux/mediatek/dts/mt7981b-cmcc-rax3000me.dts https://github.com/dailook/immortalwrt-mt798x-6.6/blob/openwrt-24.10-6.6/target/linux/mediatek/dts/mt7981b-cmcc-rax3000me.dts
 wget -O target/linux/mediatek/image/Makefile https://github.com/chasey-dev/immortalwrt-mt798x-rebase/raw/refs/heads/25.12/target/linux/mediatek/image/Makefile
+wget -O target/linux/mediatek/dts/mt7981b-qihoo-360t7.dts https://github.com/dailook/immortalwrt-mt798x-6.6/raw/refs/heads/openwrt-24.10-6.6/target/linux/mediatek/dts/mt7981b-qihoo-360t7.dts
 
 # 移除 passwall feeds 自带的核心库
 rm -rf feeds/packages/net/{xray-core,v2ray-geodata,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-plugin,xray-plugin,geoview,shadow-tls,smartdns}
