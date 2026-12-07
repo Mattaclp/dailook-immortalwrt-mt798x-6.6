@@ -1,10 +1,10 @@
 sed -i 's/download-ci-llvm=true/download-ci-llvm=false/g' feeds/packages/lang/rust/Makefile
 
 rm -rf target/linux/mediatek/image/filogic.mk
-wget https://github.com/Mattaclp/dailook-immortalwrt-mt798x-6.6/raw/refs/heads/main/patch/mt7981%20/filogic.mk 
+wget https://github.com/dailook/immortalwrt-mt798x-6.6/raw/refs/heads/openwrt-24.10-6.6/target/linux/mediatek/image/filogic.mk 
 mv filogic.mk target/linux/mediatek/image/
 rm -rf target/linux/mediatek/dts/mt7981b-cmcc-rax3000me.dts
-wget https://github.com/Mattaclp/dailook-immortalwrt-mt798x-6.6/raw/refs/heads/main/patch/mt7981%20/mt7981b-cmcc-rax3000me.dts
+wget https://github.com/dailook/immortalwrt-mt798x-6.6/blob/openwrt-24.10-6.6/target/linux/mediatek/dts/mt7981b-cmcc-rax3000me.dts
 mv mt7981b-cmcc-rax3000me.dts target/linux/mediatek/dts/
 
 # 移除 passwall feeds 自带的核心库
