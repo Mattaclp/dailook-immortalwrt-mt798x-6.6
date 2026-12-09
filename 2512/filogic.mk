@@ -3141,12 +3141,18 @@ define Device/qihoo_360t7-common
 endef
 
 define Device/qihoo_360t7
+  DEVICE_VENDOR := Qihoo
   DEVICE_MODEL := 360T7
   DEVICE_DTS := mt7981b-qihoo-360t7
-  $(call Device/qihoo_360t7-common)
-  IMAGES := sysupgrade.bin
+  DEVICE_DTS_DIR := ../dts
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
   KERNEL := kernel-bin | lzma | fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb
+  KERNEL_INITRAMFS := kernel-bin | lzma | \
+    fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb with-initrd | pad-to 64k
+  IMAGES := sysupgrade.bin
   IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+  ARTIFACTS := bl31-uboot.fip preloader.bin
   ARTIFACT/bl31-uboot.fip := mt7981-bl31-uboot qihoo_360t7
   ARTIFACT/preloader.bin  := mt7981-bl2 spim-nand-ddr3-1866
 endef
